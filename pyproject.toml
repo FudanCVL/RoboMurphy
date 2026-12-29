@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robomurphy"
+version = "1.0.0"
+description = "RoboMurphy: Benchmarking Closed-Loop Recovery of Robot-Use Agents under Chained Physical Traps"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+keywords = [
+    "robotics",
+    "benchmark",
+    "isaac-sim",
+    "robot-use-agents",
+    "embodied-ai",
+    "manipulation",
+    "bimanual",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# Lightweight core dependencies shared by simulation scripts, agents, and utilities.
+# NOTE: Running the 3D physics simulator additionally requires NVIDIA Isaac Sim 5.1
+# (which provides `isaacsim`, `pxr`, `omni.*`, and `carb` in its own Python environment).
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+# The built-in agents use Python stdlib urllib by default; install these if you extend
+# them with official SDKs or async HTTP tooling.
+agent = [
+    "httpx>=0.27",
+    "openai>=1.40",
+    "anthropic>=0.34",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://FudanCVL.github.io/robotics/robomurphy/"
+Repository = "https://github.com/FudanCVL/RoboMurphy"
+
+[tool.setuptools.packages.find]
+include = ["robomurphy*", "agents*"]

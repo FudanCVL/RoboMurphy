@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoboMurphy · 双臂物理陷阱评测可视化平台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Sticky Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brand-home" role="button" tabindex="0" title="返回总览">
+          <div class="brand-mark">R</div>
+          <div>
+            <div class="brand-title">RoboMurphy <span class="version-pill">v1.0.0 · 101 Tasks · 5 Models</span></div>
+            <div class="brand-sub">双臂物理陷阱与 Normal 反事实对照评测可视化台</div>
+          </div>
+        </div>
+
+        <nav class="top-nav">
+          <button class="nav-btn active" data-view="dashboard" id="nav-dashboard">总览与榜单</button>
+          <button class="nav-btn" data-view="inspector" id="nav-inspector">逐题视频观察</button>
+        </nav>
+
+        <div class="topbar-controls">
+          <label class="agent-select-wrap">
+            <span class="control-label">当前 Agent</span>
+            <select id="global-agent-select" aria-label="选择评测 Agent"></select>
+          </label>
+          <button class="ghost-btn" id="btn-add-agent-help" title="查看如何添加新 Agent">＋ 添加 Agent</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main class="main-wrap">
+      <section id="view-dashboard" class="view-section active"></section>
+      <section id="view-inspector" class="view-section"></section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>RoboMurphy Interactive Benchmark Explorer · 纯原生零构建架构（编辑 <code>web/content/*.json</code> 即可维护更新）</span>
+        <span>快捷键：<code>Space</code> 播放/暂停 · <code>← / →</code> 切换上一题/下一题 · <code>1 / 2 / 5</code> 切换倍速</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal: How to add a new agent / maintain content -->
+  <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>维护与扩展指南（如何添加新 Agent / 修改任务文案）</h3>
+        <button class="icon-close" id="close-help-modal" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <ol class="guide-steps">
+          <li>
+            <strong>修改任务「说人话」介绍或陷阱说明：</strong>
+            直接编辑 <code>web/content/tasks_zh.json</code> 中对应题号（如 <code>E02</code>、<code>P03</code>）的 <code>plain_intro</code> / <code>traps</code> / <code>ideal_flow</code>。
+          </li>
+          <li>
+            <strong>修改或补充 Agent 思考时间线与失败原因：</strong>
+            编辑 <code>web/content/sol62_analysis_zh.json</code>（或新 Agent 对应的 <code>*_analysis_zh.json</code>）。
+          </li>
+          <li>
+            <strong>接入新 Agent（如 Gemini / Claude / Qwen-VL / 新版 VLA，支持 Trap + Normal 3-Seed）：</strong>
+            跑完 3-Seed Trap 与 Normal 评测后，在 <code>web/content/agents.json</code> 中追加一条记录（含 <code>run_dir</code>、<code>normal_run_dir</code>、<code>seeds: [0, 1, 2]</code>、<code>analysis_file</code> 与 <code>normal_analysis_file</code>），运行一条命令即可自动计算反事实归因与 3-Seed 稳定性并挂载视频：
+            <pre><code>PYTHONPATH=. python3 scripts/build_web_data.py</code></pre>
+            重启服务或刷新浏览器页面，榜单与右上角 Agent 下拉框将立即出现新模型！
+          </li>
+          <li>
+            <strong>启动本地服务：</strong>
+            <pre><code>PYTHONPATH=. python3 scripts/serve_web.py --port 8088</code></pre>
+            支持完整 HTTP <code>Range</code> 视频流，拖动进度条与 <code>1× / 2× / 5×</code> 倍速丝滑零卡顿；也可通过 <code>--video-base-url</code> 挂载外部 Hugging Face / CDN 视频进行纯静态托管。
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# =============================================================================
+# RoboMurphy Python Dependencies
+# =============================================================================
+#
+# 1) Simulation Side (requires NVIDIA Isaac Sim 5.1 + Linux + RTX GPU)
+#    Isaac Sim 5.1 ships its own Python runtime providing `isaacsim`, `pxr`
+#    (OpenUSD), `omni.*`, `carb`, and PhysX. Install the packages below inside
+#    your Isaac Sim Python environment if not already present (ffmpeg is also
+#    recommended on PATH for MP4 video recording):
+numpy>=1.24
+scipy>=1.10
+pillow>=10.0
+
+# 2) Agent / Evaluation Side (runs in any Python 3.10+ environment)
+#    The built-in OpenAI-compatible runner (`agents/openai_agent.py`),
+#    Anthropic / Claude Code MCP runner (`agents/claude_agent.py`), and
+#    stdio MCP server (`agents/robot_mcp.py`) rely only on the Python standard
+#    library + Pillow. Uncomment the optional SDKs below if you write custom
+#    agent wrappers that use them directly:
+# openai>=1.40
+# anthropic>=0.34
+# httpx>=0.27
+
+# 3) Interactive Web Dashboard (`web/`, `scripts/build_web_data.py`, `scripts/serve_web.py`)
+#    Zero third-party Python or Node/npm dependencies required (pure Python stdlib + native ESM).
