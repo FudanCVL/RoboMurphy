@@ -7,9 +7,9 @@
   <a href="web/README.md">本地看板</a>
 </p>
 
-**工具箱提不起来，机器人会试着推它吗？** 在 E03 中，机器人要把工具箱移到黄色区域。两次任务里的箱子看起来一模一样，只有重量变了。普通模式（**Normal**）下是 0.45 kg，陷阱模式（**Trap**）下是 8.5 kg。
+**RoboMurphy** 评测机器人智能体能否在动作失败时察觉异常、推断背后的物理约束，并根据视觉反馈调整策略。智能体通过一台正面相机和两台腕部相机观察环境，在 Isaac Sim 中控制两台 Franka Panda 机械臂（共 14 个自由度）。
 
-RoboMurphy 评测智能体能否在动作失败后调整策略。**101 个任务**各有普通和陷阱两种模式，共 **202 个 Isaac Sim 场景**。智能体通过正面相机和两台腕部相机观察动作结果，控制两台 Franka Panda 机械臂（共 14 个自由度），最多需要连续应对四重陷阱。
+基准包含 **101 个任务、202 个场景**。每个任务都有两种模式。陷阱模式（**Trap**）引入一至四重连环物理约束，普通模式（**Normal**）在保持任务目标不变的前提下移除或放宽这些约束。两种模式的成功率之差反映了物理陷阱的影响。
 
 | Easy · 1 重陷阱 | Medium · 2 重陷阱 | Hard · 3 重陷阱 | Pro · 4 重陷阱 |
 | :---: | :---: | :---: | :---: |
@@ -33,7 +33,7 @@ python3 -m pip install -r requirements.txt
 python3 -m scripts.run_oracles --tasks E03 --mode both --no-realism
 ```
 
-参考控制器会提起轻箱子，平推重箱子。两次运行的结果保存在 `runs/oracle_verify/oracle_summary.json`。加上 `--record` 可用 `ffmpeg` 录制视频，输出到 `runs/oracle_demos_15fps/`。
+两次运行的结果保存在 `runs/oracle_verify/oracle_summary.json`。加上 `--record` 可用 `ffmpeg` 录制视频，输出到 `runs/oracle_demos_15fps/`。
 
 ## 评测智能体
 

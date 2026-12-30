@@ -7,9 +7,9 @@
   <a href="web/README.md">Local explorer</a>
 </p>
 
-**When the toolbox won't lift, will the robot try pushing it?** In E03, the robot must move a toolbox into the yellow zone. The box looks identical in both runs. Only its mass changes, from 0.45 kg in **Normal** to 8.5 kg in **Trap**.
+**RoboMurphy** evaluates whether robot-use agents can detect failed actions, infer their physical causes, and adapt their strategy using visual feedback. Agents control two Franka Panda arms (14 DoF) in Isaac Sim from one front view and two wrist views.
 
-RoboMurphy tests how agents recover when an action fails. Each of **101 tasks** has a Trap and a Normal version, for **202 scenes** in Isaac Sim. Agents use one front camera and two wrist cameras to guide two Franka Panda arms (14 DoF) through up to four linked traps.
+Each of **101 tasks** has two versions, yielding **202 scenes**. **Trap** introduces one to four linked physical constraints. **Normal** removes or relaxes them while keeping the task goal fixed. The gap in success rates measures the impact of these constraints.
 
 | Easy · 1 trap | Medium · 2 traps | Hard · 3 traps | Pro · 4 traps |
 | :---: | :---: | :---: | :---: |
@@ -33,7 +33,7 @@ python3 -m pip install -r requirements.txt
 python3 -m scripts.run_oracles --tasks E03 --mode both --no-realism
 ```
 
-The scripted controller lifts the light box and slides the heavy one. Check `runs/oracle_verify/oracle_summary.json` for both verdicts. Add `--record` to save videos with `ffmpeg` under `runs/oracle_demos_15fps/`.
+Check `runs/oracle_verify/oracle_summary.json` for both verdicts. Add `--record` to save videos with `ffmpeg` under `runs/oracle_demos_15fps/`.
 
 ## Evaluate an agent
 
