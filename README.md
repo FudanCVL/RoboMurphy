@@ -1,20 +1,27 @@
-<h1 align="center">RoboMurphy</h1>
-<p align="center">Benchmarking Closed-Loop Recovery of Robot-Use Agents under Chained Physical Traps</p>
+<h1 align="center"><img src="docs/images/robomurphy.svg" width="40" height="40" align="middle" alt=""> RoboMurphy</h1>
+<p align="center"><strong>Benchmarking Closed-Loop Recovery of Robot-Use Agents under Chained Physical Traps</strong></p>
+<p align="center">
+  Zhiquan Wu<sup>1</sup> · Kaining Ying<sup>1</sup> · Guanglu Wan<sup>2</sup> · Jie Hu<sup>2</sup> · Henghui Ding<sup>1,✉</sup><br>
+  <sup>1</sup>Fudan University · <sup>2</sup>Meituan
+</p>
 <p align="center">
   <a href="README_zh.md">中文</a> ·
+  <a href="#quick-start">Quick start</a> ·
   <a href="docs/TASKS.md">Task catalog</a> ·
   <a href="docs/ASSETS.md">Assets</a> ·
-  <a href="web/README.md">Local explorer</a>
+  <a href="web/README.md">Local explorer</a> ·
+  <a href="#results">Results</a> ·
+  <a href="#citation-and-license">BibTeX</a>
 </p>
 
-**RoboMurphy** evaluates whether robot-use agents can detect failed actions, infer their physical causes, and adapt their strategy using visual feedback. Agents control two Franka Panda arms (14 DoF) in Isaac Sim from one front view and two wrist views.
+**RoboMurphy** evaluates whether robot-use agents can detect failed actions, infer their physical causes, and adapt their strategy using visual feedback. Agents use one front camera and two wrist cameras to control a pair of Franka Panda arms (14 DoF) in Isaac Sim 5.1.
 
-Each of **101 tasks** has two versions, yielding **202 scenes**. **Trap** introduces one to four linked physical constraints. **Normal** removes or relaxes them while keeping the task goal fixed. The gap in success rates measures the impact of these constraints.
+**Same goal, different physics.** Each of **101 tasks** has a Normal and a Trap version, yielding **202 scenes**. The Trap version introduces one to four linked physical constraints. The gap in success rates measures how these constraints affect performance.
 
 | Easy · 1 trap | Medium · 2 traps | Hard · 3 traps | Pro · 4 traps |
 | :---: | :---: | :---: | :---: |
-| ![Toolbox beside a yellow target](web/thumbs/E03.jpg) | ![Open top drawer blocking the lower one](web/thumbs/M05.jpg) | ![Bridge plank beside a gap in the track](web/thumbs/H13.jpg) | ![Lab station displaying a fault](web/thumbs/P09.jpg) |
-| E03 · Heavy toolbox | M05 · Interlocked drawers | H13 · Icy track | P09 · Lab station |
+| ![Metal toolbox and yellow target](docs/images/E03.jpg) | ![Loaded lift platform facing a low red beam](docs/images/M25.jpg) | ![Frozen butter, scoop and spatula beside a plate](docs/images/H04.jpg) | ![Yellow crate and two bridge spans leading to a green target](docs/images/P24.jpg) |
+| `E03` Heavy toolbox | `M25` Fuse & beam | `H04` Oiled butter | `P24` Twin spans |
 
 ## Quick start
 

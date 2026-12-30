@@ -1,20 +1,27 @@
-<h1 align="center">RoboMurphy</h1>
-<p align="center">机器人智能体在连环物理陷阱中的闭环恢复能力评测</p>
+<h1 align="center"><img src="docs/images/robomurphy.svg" width="40" height="40" align="middle" alt=""> RoboMurphy</h1>
+<p align="center"><strong>机器人智能体在连环物理陷阱中的闭环恢复能力评测</strong></p>
+<p align="center">
+  Zhiquan Wu<sup>1</sup> · Kaining Ying<sup>1</sup> · Guanglu Wan<sup>2</sup> · Jie Hu<sup>2</sup> · Henghui Ding<sup>1,✉</sup><br>
+  <sup>1</sup>复旦大学 · <sup>2</sup>美团
+</p>
 <p align="center">
   <a href="README.md">English</a> ·
+  <a href="#快速开始">快速开始</a> ·
   <a href="docs/TASKS.md">任务目录</a> ·
   <a href="docs/ASSETS.md">仿真资产</a> ·
-  <a href="web/README.md">本地看板</a>
+  <a href="web/README.md">本地看板</a> ·
+  <a href="#评测结果">评测结果</a> ·
+  <a href="#引用与许可">BibTeX</a>
 </p>
 
-**RoboMurphy** 评测机器人智能体能否在动作失败时察觉异常、推断背后的物理约束，并根据视觉反馈调整策略。智能体通过一台正面相机和两台腕部相机观察环境，在 Isaac Sim 中控制两台 Franka Panda 机械臂（共 14 个自由度）。
+**RoboMurphy** 评测机器人智能体能否在动作失败时察觉异常、推断背后的物理约束，并根据视觉反馈调整策略。智能体通过一台正面相机和两台腕部相机观察环境，在 Isaac Sim 5.1 中控制两台 Franka Panda 机械臂（共 14 个自由度）。
 
-基准包含 **101 个任务、202 个场景**。每个任务都有两种模式。陷阱模式（**Trap**）引入一至四重连环物理约束，普通模式（**Normal**）在保持任务目标不变的前提下移除或放宽这些约束。两种模式的成功率之差反映了物理陷阱的影响。
+**目标相同，物理条件不同。** 每个任务都有普通（Normal）和陷阱（Trap）两种模式，**101 个任务**共构成 **202 个场景**。陷阱模式引入一至四重相互关联的物理约束，两种模式的成功率之差反映了这些约束对任务完成的影响。
 
 | Easy · 1 重陷阱 | Medium · 2 重陷阱 | Hard · 3 重陷阱 | Pro · 4 重陷阱 |
 | :---: | :---: | :---: | :---: |
-| ![工具箱与黄色目标区](web/thumbs/E03.jpg) | ![上层抽屉半开，下层抽屉锁住](web/thumbs/M05.jpg) | ![断开的滑道和待铺的桥板](web/thumbs/H13.jpg) | ![实验台亮起故障提示](web/thumbs/P09.jpg) |
-| E03 · 超重工具箱 | M05 · 互锁抽屉 | H13 · 冰道运送 | P09 · 实验台排障 |
+| ![金属工具箱与黄色目标区](docs/images/E03.jpg) | ![载货升降台前方的红色限高横梁](docs/images/M25.jpg) | ![冷冻黄油块、铲斗、平铲和瓷盘](docs/images/H04.jpg) | ![黄色货箱与通向绿色目标区的两段桥面](docs/images/P24.jpg) |
+| `E03` 超重工具箱 | `M25` 货台过梁 | `H04` 铲运黄油块 | `P24` 双跨运箱 |
 
 ## 快速开始
 
