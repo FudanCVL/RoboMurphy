@@ -1,22 +1,19 @@
-<h1 align="center"><img src="docs/images/robomurphy.svg" width="40" height="40" align="middle" alt=""> RoboMurphy</h1>
+<h1 align="center"><img src="docs/images/robomurphy.svg" width="256" alt="RoboMurphy"></h1>
 <p align="center"><strong>机器人智能体在连环物理陷阱中的闭环恢复能力评测</strong></p>
 <p align="center">
   Zhiquan Wu<sup>1</sup> · Kaining Ying<sup>1</sup> · Guanglu Wan<sup>2</sup> · Jie Hu<sup>2</sup> · Henghui Ding<sup>1,✉</sup><br>
   <sup>1</sup>复旦大学 · <sup>2</sup>美团
 </p>
 <p align="center">
-  <a href="README.md">English</a> ·
-  <a href="#快速开始">快速开始</a> ·
-  <a href="docs/TASKS.md">任务目录</a> ·
-  <a href="docs/ASSETS.md">仿真资产</a> ·
-  <a href="web/README.md">本地看板</a> ·
-  <a href="#评测结果">评测结果</a> ·
-  <a href="#引用与许可">BibTeX</a>
+  <img src="docs/images/project.svg" alt="项目主页即将上线">
+  <img src="docs/images/paper.svg" alt="论文即将上线">
 </p>
 
-**RoboMurphy** 评测机器人智能体能否在动作失败时察觉异常、推断背后的物理约束，并根据视觉反馈调整策略。智能体通过一台正面相机和两台腕部相机观察环境，在 Isaac Sim 5.1 中控制两台 Franka Panda 机械臂（共 14 个自由度）。
+**面对连环物理陷阱，智能体能否调整策略、完成任务？**
 
-**目标相同，物理条件不同。** 每个任务都有普通（Normal）和陷阱（Trap）两种模式，**101 个任务**共构成 **202 个场景**。陷阱模式引入一至四重相互关联的物理约束，两种模式的成功率之差反映了这些约束对任务完成的影响。
+**RoboMurphy** 基于 Isaac Sim 5.1 构建。智能体控制两台 Franka Panda 机械臂（共 14 个自由度），通过正面相机和两台腕部相机观察动作结果，判断失败原因并调整策略。
+
+[101 个任务](docs/TASKS.md)各有两种模式，共 **202 个场景**。普通模式（**Normal**）评测基础操作能力，陷阱模式（**Trap**）保持任务目标不变，引入一至四重相互关联的物理约束。
 
 | Easy · 1 重陷阱 | Medium · 2 重陷阱 | Hard · 3 重陷阱 | Pro · 4 重陷阱 |
 | :---: | :---: | :---: | :---: |
