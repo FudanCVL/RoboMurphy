@@ -9,9 +9,9 @@
   <img src="docs/images/paper.svg" alt="Paper coming soon">
 </p>
 
-**Can an agent recover when one physical trap leads to another?**
+**Traps. Can the Agent Make It Through?**
 
-In **RoboMurphy**, agents control two Franka Panda arms (14 DoF) in Isaac Sim 5.1. They use feedback from one front camera and two wrist cameras to diagnose failed actions and adjust their strategy.
+In **RoboMurphy**, Robot-Use Agents (RUAs) control a dual-arm robot to complete tasks in simulated environments.
 
 Each of the [101 tasks](docs/TASKS.md) has two versions with the same goal, yielding **202 scenes**. **Normal** measures baseline manipulation. **Trap** adds one to four linked physical constraints.
 
