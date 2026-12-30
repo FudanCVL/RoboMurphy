@@ -17,8 +17,8 @@ Each of the [101 tasks](docs/TASKS.md) has two versions with the same goal, yiel
 
 | Easy · 1 trap | Medium · 2 traps | Hard · 3 traps | Pro · 4 traps |
 | :---: | :---: | :---: | :---: |
-| ![Metal toolbox and yellow target](docs/images/E03.jpg) | ![Loaded lift platform facing a low red beam](docs/images/M25.jpg) | ![Frozen butter, scoop and spatula beside a plate](docs/images/H04.jpg) | ![Yellow crate and two bridge spans leading to a green target](docs/images/P24.jpg) |
-| `E03` Heavy toolbox | `M25` Fuse & beam | `H04` Oiled butter | `P24` Twin spans |
+| ![Metal toolbox and yellow target](docs/images/E03.jpg) | ![Lift platform with a brake interlock facing a red beam with 13.5 cm of clearance](docs/images/M25.jpg) | ![Frozen butter, scoop and spatula beside a plate](docs/images/H04.jpg) | ![Yellow crate and two bridge spans leading to a green target](docs/images/P24.jpg) |
+| `E03` Heavy toolbox | `M25` Interlock & height limit | `H04` Oiled butter | `P24` Twin spans |
 
 ## Quick start
 
