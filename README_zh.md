@@ -6,7 +6,7 @@
 </p>
 <p align="center">
   <img src="docs/images/project.svg" alt="项目主页即将上线">
-  <img src="docs/images/paper.svg" alt="论文即将上线">
+  <a href="https://arxiv.org/pdf/2612.47970"><img src="docs/images/paper.svg" alt="论文 PDF（arXiv:2612.47970）"></a>
 </p>
 
 **当碰到陷阱，智能体能闯过去吗？**
@@ -80,10 +80,13 @@ python3 -m scripts.eval_agent --episodes E03 --mode both --model "$MODEL" \
 
 ```bibtex
 @misc{robomurphy2026,
-  title  = {{RoboMurphy}: Benchmarking Closed-Loop Recovery of Robot-Use Agents under Chained Physical Traps},
-  author = {Zhiquan Wu and Kaining Ying and Guanglu Wan and Jie Hu and Henghui Ding},
-  year   = {2026},
-  url    = {https://github.com/FudanCVL/RoboMurphy}
+  title         = {{RoboMurphy}: Benchmarking Closed-Loop Recovery of Robot-Use Agents under Chained Physical Traps},
+  author        = {Zhiquan Wu and Kaining Ying and Guanglu Wan and Jie Hu and Henghui Ding},
+  year          = {2026},
+  eprint        = {2612.47970},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.47970}
 }
 ```
 

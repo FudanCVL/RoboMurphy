@@ -6,7 +6,7 @@
 </p>
 <p align="center">
   <img src="docs/images/project.svg" alt="Project coming soon">
-  <img src="docs/images/paper.svg" alt="Paper coming soon">
+  <a href="https://arxiv.org/pdf/2612.47970"><img src="docs/images/paper.svg" alt="Paper on arXiv (PDF, 2612.47970)"></a>
 </p>
 
 **Traps. Can the Agent Make It Through?**
@@ -80,10 +80,13 @@ Across three seeds, Trap success averaged 45.8% ± 1.3% for GPT-6.2-Sol and 3.0%
 
 ```bibtex
 @misc{robomurphy2026,
-  title  = {{RoboMurphy}: Benchmarking Closed-Loop Recovery of Robot-Use Agents under Chained Physical Traps},
-  author = {Zhiquan Wu and Kaining Ying and Guanglu Wan and Jie Hu and Henghui Ding},
-  year   = {2026},
-  url    = {https://github.com/FudanCVL/RoboMurphy}
+  title         = {{RoboMurphy}: Benchmarking Closed-Loop Recovery of Robot-Use Agents under Chained Physical Traps},
+  author        = {Zhiquan Wu and Kaining Ying and Guanglu Wan and Jie Hu and Henghui Ding},
+  year          = {2026},
+  eprint        = {2612.47970},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.47970}
 }
 ```
 
