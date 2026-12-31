@@ -5,7 +5,7 @@
   <sup>1</sup>复旦大学 · <sup>2</sup>美团
 </p>
 <p align="center">
-  <img src="docs/images/project.svg" alt="项目主页即将上线">
+  <a href="https://fudancvl.github.io/robotics/robomurphy/"><img src="docs/images/project.svg" alt="RoboMurphy 项目主页"></a>
   <a href="https://arxiv.org/pdf/2612.47970"><img src="docs/images/paper.svg" alt="论文 PDF（arXiv:2612.47970）"></a>
 </p>
 

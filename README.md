@@ -5,7 +5,7 @@
   <sup>1</sup>Fudan University · <sup>2</sup>Meituan
 </p>
 <p align="center">
-  <img src="docs/images/project.svg" alt="Project coming soon">
+  <a href="https://fudancvl.github.io/robotics/robomurphy/"><img src="docs/images/project.svg" alt="RoboMurphy project page"></a>
   <a href="https://arxiv.org/pdf/2612.47970"><img src="docs/images/paper.svg" alt="Paper on arXiv (PDF, 2612.47970)"></a>
 </p>
 
